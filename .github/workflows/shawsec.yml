@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: shawsec/scan-action@2c5b14cea5e32f3b7984bd0fca711792e8b28350 # v1.0.2
+      - uses: shawsec/scan-action@cc16faa05bb55b42fb19ecd0fbf7f695038d63ee # v1.0.3
         with:
           token: ${{ secrets.SHAWSEC_TOKEN }}
           asset: storefront-api-node
