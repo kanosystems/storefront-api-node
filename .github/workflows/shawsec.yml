@@ -1,0 +1,32 @@
+name: ShawSec
+
+# Runs once the repository has the SHAWSEC_TOKEN secret: on a tag, or by hand (Actions > ShawSec > Run workflow).
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version (empty for a branch scan)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  SHAWSEC_API: https://api-dev.shawsec.ng
+
+jobs:
+  code:
+    name: Dependencies, secrets and IaC
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: shawsec/scan-action@2c5b14cea5e32f3b7984bd0fca711792e8b28350 # v1.0.2
+        with:
+          token: ${{ secrets.SHAWSEC_TOKEN }}
+          asset: storefront-api-node
+          name: Storefront API (Node)
+          version: ${{ inputs.version }}
+          api-url: ${{ env.SHAWSEC_API }}
