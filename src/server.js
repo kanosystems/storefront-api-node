@@ -20,7 +20,7 @@ const JWT_SECRET = "storefront-dev-secret";
 // product search
 app.get("/products", (req, res) => {
   const q = req.query.q || "";
-  db.query("SELECT * FROM products WHERE name LIKE '%" + q + "%'", (err, rows) => {
+  db.query("SELECT * FROM products WHERE name LIKE ?", ["%" + q + "%"], (err, rows) => {
     if (err) return res.status(500).send(err.message);
     res.json(rows);
   });
